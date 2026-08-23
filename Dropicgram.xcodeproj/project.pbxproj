@@ -19,6 +19,7 @@
 		BC5CCD2D7E25D1BB384ABC3A /* PostCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045F9433AE60ACD4AAE51711 /* PostCardView.swift */; };
 		C4AD727650B4CCB0820B8C66 /* DropicgramApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */; };
 		D35BE249C2B75D083552E615 /* StoriesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DEB36EEF26D0E362E14ABB2 /* StoriesScreen.swift */; };
+		EF36B009C87E0578B283989A /* ExploreScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E67947833E910D5C4C56460 /* ExploreScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +34,7 @@
 		71B593793F995FE4C076B72C /* LoginScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginScreen.swift; sourceTree = "<group>"; };
 		9D2123F714144406DC09B075 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		9E4ECECAE3BDAD08FACC7B27 /* Dropicgram.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dropicgram.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E67947833E910D5C4C56460 /* ExploreScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreScreen.swift; sourceTree = "<group>"; };
 		A7226C2F837A18032B630128 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
 		CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropicgramApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -61,6 +63,7 @@
 				29852C214F3A072F8949D02B /* Assets.xcassets */,
 				6A566C63201C57A60F8A5DB1 /* DMsScreen.swift */,
 				CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */,
+				9E67947833E910D5C4C56460 /* ExploreScreen.swift */,
 				572F39258B2687A86A439667 /* FeedScreen.swift */,
 				71B593793F995FE4C076B72C /* LoginScreen.swift */,
 				9D2123F714144406DC09B075 /* Models.swift */,
@@ -143,6 +146,7 @@
 				3E2322AFF7DC9DB4E4A58601 /* API.swift in Sources */,
 				A5941EE9EC5460463EC75051 /* DMsScreen.swift in Sources */,
 				C4AD727650B4CCB0820B8C66 /* DropicgramApp.swift in Sources */,
+				EF36B009C87E0578B283989A /* ExploreScreen.swift in Sources */,
 				114B0F9DB541B98508254D75 /* FeedScreen.swift in Sources */,
 				5B2D5A9BB1C8D758503F72D5 /* LoginScreen.swift in Sources */,
 				4F64F95CD4235E300C24E705 /* Models.swift in Sources */,

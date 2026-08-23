@@ -8,6 +8,7 @@ struct PostCardView: View {
     @State private var showComments = false
     @State private var comment = ""
     @State private var comments: [Comment]
+    @State private var saved: Bool
 
     init(post: Post, onTapUser: @escaping (String) -> Void) {
         self.post = post
@@ -15,6 +16,7 @@ struct PostCardView: View {
         _liked = State(initialValue: post.liked_by_me ?? false)
         _likes = State(initialValue: post.likes_count)
         _comments = State(initialValue: post.comments ?? [])
+        _saved = State(initialValue: post.bookmarked ?? false)
     }
 
     var body: some View {
@@ -99,7 +101,17 @@ struct PostCardView: View {
                 .foregroundStyle(LG.textSecondary)
             }
             .buttonStyle(.plain)
+
             Spacer()
+
+            Button {
+                toggleSave()
+            } label: {
+                Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                    .foregroundStyle(saved ? LG.accent : LG.textSecondary)
+                    .font(.system(size: 15, weight: .semibold))
+            }
+            .buttonStyle(.plain)
         }
         .padding(.top, 4)
     }
@@ -145,6 +157,19 @@ struct PostCardView: View {
                     likes = r.post.likes_count
                 }
             } catch {}
+        }
+    }
+
+    private func toggleSave() {
+        saved.toggle()
+        Task {
+            do {
+                struct Resp: Codable { let ok: Bool? }
+                let method = saved ? "POST" : "DELETE"
+                let _: Resp = try await API.request("/api/misc/bookmarks/\(post.id)", method: method, body: nil)
+            } catch {
+                await MainActor.run { saved.toggle() }
+            }
         }
     }
 

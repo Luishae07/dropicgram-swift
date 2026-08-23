@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProfileScreen: View {
     let username: String
+    var isSelf: Bool = false
     @State private var profile: UserProfile?
     @State private var posts: [Post] = []
 
@@ -38,6 +39,16 @@ struct ProfileScreen: View {
                             if let bio = p.bio, !bio.isEmpty {
                                 Text(bio).font(.system(size: 13)).foregroundStyle(LG.textSecondary)
                             }
+                            if !isSelf {
+                                HStack(spacing: 8) {
+                                    GlassButton(
+                                        title: p.is_following == true ? "Following ✓" : (p.requested == true ? "Requested ✓" : "Follow"),
+                                        prominent: p.is_following != true
+                                    ) {
+                                        toggleFollow(p)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -57,6 +68,17 @@ struct ProfileScreen: View {
         VStack(spacing: 1) {
             Text("\(n)").font(.system(size: 15, weight: .bold)).foregroundStyle(LG.textPrimary)
             Text(label).font(.system(size: 11)).foregroundStyle(LG.textSecondary)
+        }
+    }
+
+    private func toggleFollow(_ p: UserProfile) {
+        let act = p.is_following == true ? "unfollow" : "follow"
+        Task {
+            do {
+                struct Resp: Codable { let ok: Bool? }
+                let _: Resp = try await API.request("/api/users/\(p.username)/\(act)", method: "POST", body: nil)
+                await load()
+            } catch {}
         }
     }
 

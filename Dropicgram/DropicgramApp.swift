@@ -13,18 +13,26 @@ struct DropicgramApp: App {
 struct RootView: View {
     @State private var user: User?
     @State private var toast: String?
+    @State private var restoring = true
 
     var body: some View {
         Group {
-            if let user {
+            if restoring {
+                ZStack {
+                    LG.background.ignoresSafeArea()
+                    ProgressView().tint(LG.accent)
+                }
+            } else if let user {
                 MainTabView(user: user) {
                     WSClient.shared.disconnect()
+                    APIConfig.clearSession()
                     self.user = nil
                 }
             } else {
                 LoginScreen { user = $0 }
             }
         }
+        .task { await restoreSession() }
         .onChange(of: user != nil) { _, loggedIn in
             if loggedIn {
                 WSClient.shared.onEvent = { [self] event in
@@ -60,6 +68,18 @@ struct RootView: View {
         }
         .animation(.snappy, value: toast)
     }
+
+    private func restoreSession() async {
+        defer { restoring = false }
+        guard APIConfig.hasToken else { return }
+        do {
+            struct MeResponse: Codable { let user: User }
+            let me: MeResponse = try await API.request("/api/auth/me")
+            await MainActor.run { user = me.user }
+        } catch {
+            APIConfig.clearSession()
+        }
+    }
 }
 
 struct MainTabView: View {
@@ -94,7 +114,12 @@ struct MainTabView: View {
             .tabItem { Label("Home", systemImage: "house.fill") }
 
             NavigationStack {
-                ProfileScreen(username: user.username)
+                ExploreScreen()
+            }
+            .tabItem { Label("Explore", systemImage: "safari.fill") }
+
+            NavigationStack {
+                ProfileScreen(username: user.username, isSelf: true)
             }
             .tabItem { Label("Me", systemImage: "person.fill") }
 

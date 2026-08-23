@@ -3,7 +3,17 @@ import Foundation
 enum APIConfig {
     // Change this to your live tunnel URL
     static let base = "https://dose-introduces-hughes-workflow.trycloudflare.com"
-    static var token: String?
+
+    static var token: String? {
+        get { UserDefaults.standard.string(forKey: "dropic_token") }
+        set { UserDefaults.standard.set(newValue, forKey: "dropic_token") }
+    }
+    static var hasToken: Bool {
+        (token ?? "").isEmpty == false
+    }
+    static func clearSession() {
+        UserDefaults.standard.removeObject(forKey: "dropic_token")
+    }
 }
 
 enum APIError: LocalizedError {
