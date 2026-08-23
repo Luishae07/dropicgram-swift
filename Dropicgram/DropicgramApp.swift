@@ -1,0 +1,116 @@
+import SwiftUI
+
+@main
+struct DropicgramApp: App {
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .preferredColorScheme(.dark)
+        }
+    }
+}
+
+struct RootView: View {
+    @State private var user: User?
+
+    var body: some View {
+        Group {
+            if let user {
+                MainTabView(user: user) {
+                    self.user = nil
+                }
+            } else {
+                LoginScreen { user = $0 }
+            }
+        }
+    }
+}
+
+struct MainTabView: View {
+    let user: User
+    var onLogout: () -> Void
+    @State private var path = NavigationPath()
+
+    var body: some View {
+        TabView {
+            NavigationStack(path: $path) {
+                FeedScreen { username in
+                    path.append(username)
+                }
+                .navigationDestination(for: String.self) { username in
+                    ProfileScreen(username: username)
+                }
+                .navigationTitle("Home")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            Task {
+                                _ = try? await API.request("/api/auth/logout", method: "POST", body: nil) as EmptyResponse
+                                APIConfig.token = nil
+                                onLogout()
+                            }
+                        } label: {
+                            Image(systemName: "rectangle.portrait.and.arrow.right")
+                        }
+                    }
+                }
+            }
+            .tabItem { Label("Home", systemImage: "house.fill") }
+
+            NavigationStack {
+                ProfileScreen(username: user.username)
+            }
+            .tabItem { Label("Me", systemImage: "person.fill") }
+
+            NavigationStack {
+                StoriesScreen()
+            }
+            .tabItem { Label("Stories", systemImage: "camera.fill") }
+
+            NavigationStack {
+                DMsScreen()
+            }
+            .tabItem { Label("DMs", systemImage: "bubble.left.and.bubble.right.fill") }
+
+            NavigationStack {
+                NotificationsScreen()
+            }
+            .tabItem { Label("Alerts", systemImage: "bell.fill") }
+        }
+        .tint(LG.accent)
+        .preferredColorScheme(.dark)
+    }
+}
+
+struct EmptyResponse: Decodable {}
+
+struct NotificationsScreen: View {
+    @State private var items: [NotificationItem] = []
+
+    var body: some View {
+        List(items) { n in
+            HStack(spacing: 10) {
+                LGAvatar(avatarURL: n.actor.avatar, name: n.actor.display_name, size: 38)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("**\(n.actor.display_name)** \(n.label)")
+                        .font(.system(size: 14))
+                        .foregroundStyle(LG.textPrimary)
+                    Text(timeAgo(n.created_at))
+                        .font(.system(size: 11))
+                        .foregroundStyle(LG.textSecondary)
+                }
+            }
+            .listRowBackground(Color.clear)
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(LG.background.ignoresSafeArea())
+        .navigationTitle("Notifications")
+        .task {
+            do {
+                let resp: NotificationsResponse = try await API.request("/api/notifications")
+                items = resp.notifications
+            } catch {}
+        }
+    }
+}

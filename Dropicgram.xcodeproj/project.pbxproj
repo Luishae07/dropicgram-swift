@@ -1,0 +1,326 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		114B0F9DB541B98508254D75 /* FeedScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572F39258B2687A86A439667 /* FeedScreen.swift */; };
+		2BB04D3A485ED23F7348D1DC /* ProfileScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ED2564481EC461B096CFA7D /* ProfileScreen.swift */; };
+		3E2322AFF7DC9DB4E4A58601 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7226C2F837A18032B630128 /* API.swift */; };
+		4F64F95CD4235E300C24E705 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2123F714144406DC09B075 /* Models.swift */; };
+		5B2D5A9BB1C8D758503F72D5 /* LoginScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B593793F995FE4C076B72C /* LoginScreen.swift */; };
+		A0BC5C277F9F8CF75808813C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17E2CD8675C521B4606AD9A1 /* Theme.swift */; };
+		A5941EE9EC5460463EC75051 /* DMsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A566C63201C57A60F8A5DB1 /* DMsScreen.swift */; };
+		BC5CCD2D7E25D1BB384ABC3A /* PostCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045F9433AE60ACD4AAE51711 /* PostCardView.swift */; };
+		C4AD727650B4CCB0820B8C66 /* DropicgramApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */; };
+		D35BE249C2B75D083552E615 /* StoriesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DEB36EEF26D0E362E14ABB2 /* StoriesScreen.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		045F9433AE60ACD4AAE51711 /* PostCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCardView.swift; sourceTree = "<group>"; };
+		17E2CD8675C521B4606AD9A1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1ED2564481EC461B096CFA7D /* ProfileScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileScreen.swift; sourceTree = "<group>"; };
+		2DEB36EEF26D0E362E14ABB2 /* StoriesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoriesScreen.swift; sourceTree = "<group>"; };
+		572F39258B2687A86A439667 /* FeedScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedScreen.swift; sourceTree = "<group>"; };
+		6A566C63201C57A60F8A5DB1 /* DMsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DMsScreen.swift; sourceTree = "<group>"; };
+		71B593793F995FE4C076B72C /* LoginScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginScreen.swift; sourceTree = "<group>"; };
+		9D2123F714144406DC09B075 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		9E4ECECAE3BDAD08FACC7B27 /* Dropicgram.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dropicgram.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A7226C2F837A18032B630128 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropicgramApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		04A1B8143851DC859CB3684C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9E4ECECAE3BDAD08FACC7B27 /* Dropicgram.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5E15D9553979C66F753081A4 = {
+			isa = PBXGroup;
+			children = (
+				BB97CFEA76DAB5FB28A2A66B /* Dropicgram */,
+				04A1B8143851DC859CB3684C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BB97CFEA76DAB5FB28A2A66B /* Dropicgram */ = {
+			isa = PBXGroup;
+			children = (
+				A7226C2F837A18032B630128 /* API.swift */,
+				6A566C63201C57A60F8A5DB1 /* DMsScreen.swift */,
+				CEB7EB140D7B629461C6E05E /* DropicgramApp.swift */,
+				572F39258B2687A86A439667 /* FeedScreen.swift */,
+				71B593793F995FE4C076B72C /* LoginScreen.swift */,
+				9D2123F714144406DC09B075 /* Models.swift */,
+				045F9433AE60ACD4AAE51711 /* PostCardView.swift */,
+				1ED2564481EC461B096CFA7D /* ProfileScreen.swift */,
+				2DEB36EEF26D0E362E14ABB2 /* StoriesScreen.swift */,
+				17E2CD8675C521B4606AD9A1 /* Theme.swift */,
+			);
+			path = Dropicgram;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		94F165E101261036F931AA9B /* Dropicgram */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58319F4D5765F091BEB86EB8 /* Build configuration list for PBXNativeTarget "Dropicgram" */;
+			buildPhases = (
+				E7C35535824C77AF466B1F07 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Dropicgram;
+			packageProductDependencies = (
+			);
+			productName = Dropicgram;
+			productReference = 9E4ECECAE3BDAD08FACC7B27 /* Dropicgram.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E7CEA76BD99CFFB3200C1174 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A74D52E04F9CE322D008CA97 /* Build configuration list for PBXProject "Dropicgram" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5E15D9553979C66F753081A4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 04A1B8143851DC859CB3684C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				94F165E101261036F931AA9B /* Dropicgram */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E7C35535824C77AF466B1F07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E2322AFF7DC9DB4E4A58601 /* API.swift in Sources */,
+				A5941EE9EC5460463EC75051 /* DMsScreen.swift in Sources */,
+				C4AD727650B4CCB0820B8C66 /* DropicgramApp.swift in Sources */,
+				114B0F9DB541B98508254D75 /* FeedScreen.swift in Sources */,
+				5B2D5A9BB1C8D758503F72D5 /* LoginScreen.swift in Sources */,
+				4F64F95CD4235E300C24E705 /* Models.swift in Sources */,
+				BC5CCD2D7E25D1BB384ABC3A /* PostCardView.swift in Sources */,
+				2BB04D3A485ED23F7348D1DC /* ProfileScreen.swift in Sources */,
+				D35BE249C2B75D083552E615 /* StoriesScreen.swift in Sources */,
+				A0BC5C277F9F8CF75808813C /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6DC77F7B54D20BDEBA8650F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		B171A6EA626F41DADCDA31C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Dropicgram;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Dropicgram needs photo access so you can drop pics.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luishae07.dropicgram;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B3370F7ED224FDEEB317686B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Dropicgram;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Dropicgram needs photo access so you can drop pics.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.luishae07.dropicgram;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BBF8839A049A12194F8AC3E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		58319F4D5765F091BEB86EB8 /* Build configuration list for PBXNativeTarget "Dropicgram" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B171A6EA626F41DADCDA31C4 /* Debug */,
+				B3370F7ED224FDEEB317686B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A74D52E04F9CE322D008CA97 /* Build configuration list for PBXProject "Dropicgram" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBF8839A049A12194F8AC3E1 /* Debug */,
+				6DC77F7B54D20BDEBA8650F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E7CEA76BD99CFFB3200C1174 /* Project object */;
+}
