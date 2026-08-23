@@ -142,7 +142,7 @@ struct MainTabView: View {
                 SettingsScreen(user: user) {
                     WSClient.shared.disconnect()
                     APIConfig.clearSession()
-                    self.user = nil
+                    onLogout()
                 }
             }
             .tabItem { Label("Settings", systemImage: "gearshape.fill") }

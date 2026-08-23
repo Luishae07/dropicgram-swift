@@ -314,7 +314,7 @@ struct DraftsScreen: View {
 }
 
 struct RequestsScreen: View {
-    @State private var users: [UserProfile] = []
+    @State private var users: [ListUser] = []
 
     var body: some View {
         NavigationStack {
@@ -347,7 +347,7 @@ struct RequestsScreen: View {
         } catch {}
     }
 
-    private func respond(_ u: UserProfile, accept: Bool) {
+    private func respond(_ u: ListUser, accept: Bool) {
         Task {
             do {
                 struct Resp: Codable { let ok: Bool? }

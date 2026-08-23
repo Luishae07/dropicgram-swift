@@ -112,7 +112,11 @@ struct PostCardView: View {
                 }
                 if let opImg = post.op_image, let url = API.assetURL(opImg) {
                     AsyncImage(url: url) { phase in
-                        phase.image?.resizable().scaledToFill() ?? Color.black
+                        if let img = phase.image {
+                            img.resizable().scaledToFill()
+                        } else {
+                            Color.black
+                        }
                     }
                     .frame(height: 120).clipShape(RoundedRectangle(cornerRadius: 8)).padding(.top, 6)
                 }

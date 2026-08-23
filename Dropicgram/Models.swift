@@ -89,8 +89,16 @@ struct DraftsResponse: Codable {
     let drafts: [Draft]
 }
 
+struct ListUser: Codable, Identifiable {
+    let id: Int
+    let username: String
+    let display_name: String
+    let avatar: String?
+    let is_verified: Int?
+}
+
 struct UserListResponse: Codable {
-    let users: [UserProfile]
+    let users: [ListUser]
 }
 
 struct MutedWordsResponse: Codable {
@@ -98,12 +106,12 @@ struct MutedWordsResponse: Codable {
 }
 
 struct SettingsModel: Codable {
-    let dark_mode: Int?
-    let notif_likes: Int?
-    let notif_comments: Int?
-    let notif_follows: Int?
-    let notif_mentions: Int?
-    let notif_messages: Int?
+    var dark_mode: Int?
+    var notif_likes: Int?
+    var notif_comments: Int?
+    var notif_follows: Int?
+    var notif_mentions: Int?
+    var notif_messages: Int?
 }
 
 struct SettingsResponse: Codable {

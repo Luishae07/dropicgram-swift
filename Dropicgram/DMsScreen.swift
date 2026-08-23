@@ -62,7 +62,10 @@ struct ThreadScreen: View {
         VStack(spacing: 0) {
             if otherTyping {
                 HStack {
-                    Text("typing…").font(.system(size: 12, style: .italic)).foregroundStyle(LG.textSecondary)
+                    Text("typing…")
+                        .font(.system(size: 12, weight: .regular))
+                        .italic()
+                        .foregroundStyle(LG.textSecondary)
                     Spacer()
                 }
                 .padding(.horizontal, 16)
@@ -78,7 +81,11 @@ struct ThreadScreen: View {
                                     VStack(alignment: .leading, spacing: 3) {
                                         if let img = API.assetURL(m.image) {
                                             AsyncImage(url: img) { phase in
-                                                phase.image?.resizable().scaledToFit() ?? Color.black
+                                                if let img = phase.image {
+                                                    img.resizable().scaledToFit()
+                                                } else {
+                                                    Color.black
+                                                }
                                             }
                                             .frame(maxWidth: 180)
                                             .clipShape(RoundedRectangle(cornerRadius: 10))
