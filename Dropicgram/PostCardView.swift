@@ -57,7 +57,7 @@ struct PostCardView: View {
                     Text(post.display_name)
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(LG.textPrimary)
-                    if post.is_verified ?? false {
+                    if post.isVerified {
                         Image(systemName: "checkmark.seal.fill")
                             .font(.system(size: 12))
                             .foregroundStyle(LG.accent)

@@ -18,7 +18,7 @@ struct ProfileScreen: View {
                                         Text(p.display_name)
                                             .font(.system(size: 19, weight: .bold))
                                             .foregroundStyle(LG.textPrimary)
-                                        if p.is_verified ?? false {
+                                        if p.isVerified {
                                             Image(systemName: "checkmark.seal.fill")
                                                 .font(.system(size: 14))
                                                 .foregroundStyle(LG.accent)

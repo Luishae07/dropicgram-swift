@@ -15,19 +15,23 @@ enum LG {
     )
 }
 
-// Glass card — the core Liquid Glass surface
-struct GlassCard<Content: View>: View {
-    var cornerRadius: CGFloat = 22
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        content
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+// Liquid Glass surface: glassEffect on iOS 26+, material fallback on older
+extension View {
+    @ViewBuilder
+    func glassSurface(radius: CGFloat = 22) -> some View {
+        if #available(iOS 26.0, *) {
+            self.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: radius, style: .continuous)
+                        .strokeBorder(.white.opacity(0.14), lineWidth: 0.8)
+                )
+        } else {
+            self.background(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
                     .fill(.ultraThinMaterial)
                     .overlay(
-                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        RoundedRectangle(cornerRadius: radius, style: .continuous)
                             .fill(
                                 LinearGradient(
                                     colors: [.white.opacity(0.12), .white.opacity(0.02)],
@@ -36,12 +40,25 @@ struct GlassCard<Content: View>: View {
                                 )
                             )
                     )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .strokeBorder(.white.opacity(0.14), lineWidth: 0.8)
-                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .strokeBorder(.white.opacity(0.14), lineWidth: 0.8)
             )
             .shadow(color: .black.opacity(0.3), radius: 18, y: 8)
+        }
+    }
+}
+
+// Glass card — the core Liquid Glass surface
+struct GlassCard<Content: View>: View {
+    var cornerRadius: CGFloat = 22
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(14)
+            .glassSurface(radius: cornerRadius)
     }
 }
 

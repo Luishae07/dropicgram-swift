@@ -6,8 +6,10 @@ struct User: Codable, Identifiable {
     let display_name: String
     let bio: String?
     let avatar: String?
-    let is_verified: Bool?
-    let is_private: Bool?
+    let is_verified: Int?
+    let is_private: Int?
+
+    var isVerified: Bool { is_verified == 1 }
 }
 
 struct AuthResponse: Codable {
@@ -22,7 +24,7 @@ struct Comment: Codable, Identifiable {
     let username: String
     let display_name: String
     let avatar: String?
-    let is_verified: Bool?
+    let is_verified: Int?
 }
 
 struct Post: Codable, Identifiable {
@@ -34,13 +36,15 @@ struct Post: Codable, Identifiable {
     let username: String
     let display_name: String
     let avatar: String?
-    let is_verified: Bool?
+    let is_verified: Int?
     let likes_count: Int
     let comments_count: Int
     let liked_by_me: Bool?
     let bookmarked: Bool?
     let pinned: Int?
     let comments: [Comment]?
+
+    var isVerified: Bool { is_verified == 1 }
 }
 
 struct FeedResponse: Codable {
@@ -59,12 +63,14 @@ struct UserProfile: Codable {
     let bio: String?
     let avatar: String?
     let cover: String?
-    let is_verified: Bool?
+    let is_verified: Int?
     let posts_count: Int
     let followers_count: Int
     let following_count: Int
     let is_following: Bool?
     let requested: Bool?
+
+    var isVerified: Bool { is_verified == 1 }
 }
 
 struct NotificationItem: Codable, Identifiable {
