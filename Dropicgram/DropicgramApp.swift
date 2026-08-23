@@ -12,17 +12,53 @@ struct DropicgramApp: App {
 
 struct RootView: View {
     @State private var user: User?
+    @State private var toast: String?
 
     var body: some View {
         Group {
             if let user {
                 MainTabView(user: user) {
+                    WSClient.shared.disconnect()
                     self.user = nil
                 }
             } else {
                 LoginScreen { user = $0 }
             }
         }
+        .onChange(of: user != nil) { _, loggedIn in
+            if loggedIn {
+                WSClient.shared.onEvent = { [self] event in
+                    switch event {
+                    case .notification:
+                        toast = "🔔 New notification"
+                    case .dm(let sender, let body):
+                        toast = "📩 \(sender): \(body)"
+                    case .typing:
+                        break
+                    }
+                }
+                WSClient.shared.connect()
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if let toast {
+                Text(toast)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .background(Capsule().fill(.ultraThinMaterial))
+                    .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 1))
+                    .padding(.bottom, 20)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                            withAnimation { self.toast = nil }
+                        }
+                    }
+            }
+        }
+        .animation(.snappy, value: toast)
     }
 }
 

@@ -1,0 +1,51 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: |
+          curl -sL -o /tmp/xcodegen.zip "https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip"
+          unzip -o /tmp/xcodegen.zip -d /tmp/xcodegen
+          echo "/tmp/xcodegen/xcodegen/bin" >> $GITHUB_PATH
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned .ipa
+        run: |
+          xcodebuild \
+            -project Dropicgram.xcodeproj \
+            -scheme Dropicgram \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 \
+            -derivedDataPath build \
+            build
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/Dropicgram.app Payload/
+          zip -r Dropicgram.ipa Payload
+          rm -rf Payload
+
+      - name: Upload .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dropicgram.ipa
+          path: Dropicgram.ipa
+          if-no-files-found: error
