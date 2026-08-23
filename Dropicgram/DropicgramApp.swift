@@ -137,6 +137,15 @@ struct MainTabView: View {
                 NotificationsScreen()
             }
             .tabItem { Label("Alerts", systemImage: "bell.fill") }
+
+            NavigationStack {
+                SettingsScreen(user: user) {
+                    WSClient.shared.disconnect()
+                    APIConfig.clearSession()
+                    self.user = nil
+                }
+            }
+            .tabItem { Label("Settings", systemImage: "gearshape.fill") }
         }
         .tint(LG.accent)
         .preferredColorScheme(.dark)
@@ -162,16 +171,32 @@ struct NotificationsScreen: View {
                 }
             }
             .listRowBackground(Color.clear)
+            .listRowSeparatorTint(n.read ? .clear : LG.accent.opacity(0.4))
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .background(LG.background.ignoresSafeArea())
         .navigationTitle("Notifications")
-        .task {
-            do {
-                let resp: NotificationsResponse = try await API.request("/api/notifications")
-                items = resp.notifications
-            } catch {}
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Mark all read") {
+                    Task {
+                        do {
+                            struct Resp: Codable { let ok: Bool? }
+                            let _: Resp = try await API.request("/api/notifications/read-all", method: "POST", body: nil)
+                            await load()
+                        } catch {}
+                    }
+                }
+            }
         }
+        .task { await load() }
+    }
+
+    private func load() async {
+        do {
+            let resp: NotificationsResponse = try await API.request("/api/notifications")
+            await MainActor.run { items = resp.notifications }
+        } catch {}
     }
 }

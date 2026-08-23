@@ -27,6 +27,26 @@ struct Comment: Codable, Identifiable {
     let is_verified: Int?
 }
 
+struct Reaction: Codable {
+    let emoji: String
+    let username: String
+    let display_name: String
+}
+
+struct PollOption: Codable, Identifiable {
+    let id: Int
+    let text: String
+    let votes: Int
+}
+
+struct Poll: Codable {
+    let id: Int
+    let question: String
+    let options: [PollOption]
+    let voted_option: Int?
+    let total_votes: Int?
+}
+
 struct Post: Codable, Identifiable {
     let id: Int
     let user_id: Int
@@ -39,12 +59,66 @@ struct Post: Codable, Identifiable {
     let is_verified: Int?
     let likes_count: Int
     let comments_count: Int
+    let reposts_count: Int?
     let liked_by_me: Bool?
     let bookmarked: Bool?
     let pinned: Int?
+    let is_owner: Bool?
     let comments: [Comment]?
+    let reactions: [Reaction]?
+    let poll: Poll?
+    let edited_at: String?
+    let original_post_id: Int?
+    let op_username: String?
+    let op_display_name: String?
+    let op_avatar: String?
+    let op_body: String?
+    let op_image: String?
 
     var isVerified: Bool { is_verified == 1 }
+    var isPinned: Bool { pinned == 1 }
+}
+
+struct Draft: Codable, Identifiable {
+    let id: Int
+    let body: String
+    let created_at: String
+}
+
+struct DraftsResponse: Codable {
+    let drafts: [Draft]
+}
+
+struct UserListResponse: Codable {
+    let users: [UserProfile]
+}
+
+struct MutedWordsResponse: Codable {
+    let words: [String]
+}
+
+struct SettingsModel: Codable {
+    let dark_mode: Int?
+    let notif_likes: Int?
+    let notif_comments: Int?
+    let notif_follows: Int?
+    let notif_mentions: Int?
+    let notif_messages: Int?
+}
+
+struct SettingsResponse: Codable {
+    let settings: SettingsModel
+}
+
+struct StatsResponse: Codable {
+    let posts: Int
+    let likes_given: Int
+    let likes_received: Int
+    let comments_given: Int
+    let comments_received: Int
+    let followers: Int
+    let following: Int
+    let reposts: Int
 }
 
 struct FeedResponse: Codable {
